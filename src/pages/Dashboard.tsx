@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { AdminDashboard } from './admin/Dashboard';
+import { AdminDashboard } from './Admin/Dashboard';
 import { useGame } from '../contexts/GameContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { DashboardCard } from '../components/DashboardCard';
 import { DashboardAnalytics } from '../components/DashboardAnalytics';
 import PetFishSettings from '../components/PetFishSettings';
 import SatelliteMap from '../components/Map/SatelliteMap';
-import { FishIcon, HeartPulseIcon, CloudRainIcon, TrendingUpIcon, UsersIcon, AlertTriangleIcon, WalletIcon, ActivityIcon, MapPinIcon, MessageCircleIcon, ShoppingCartIcon } from 'lucide-react';
+import { FishIcon, CloudRainIcon, WalletIcon, ActivityIcon, MapPinIcon, MessageCircleIcon, ShoppingCartIcon } from 'lucide-react';
 export function Dashboard() {
   const {
     user
@@ -34,6 +34,11 @@ export function Dashboard() {
     title,
     value,
     color
+  }: {
+    icon: React.ComponentType<{ className?: string }>;
+    title: string;
+    value: string;
+    color: string;
   }) => <DashboardCard className="p-5">
       <div className="flex items-center">
         <div className={`rounded-full p-3 ${color}`}>

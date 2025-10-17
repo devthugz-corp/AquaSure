@@ -9,13 +9,11 @@ import { GPSTracking } from './pages/GPSTracking';
 import { EmergencyReport } from './pages/EmergencyReport';
 import { Community } from './pages/Community';
 import { Verification } from './pages/Verification';
-import { UserManagement } from './pages/admin/UserManagement';
-import { SystemSettings } from './pages/admin/SystemSettings';
-import { AdminWeatherAlerts } from './pages/admin/WeatherAlerts';
-import { AdminGPSTracking } from './pages/admin/GPSTracking';
-import { AdminCommunity } from './pages/admin/Community';
-import { AdminVerification } from './pages/admin/Verification';
-import { AdminFishHub } from './pages/admin/FishHub';
+import { UserManagement } from './pages/Admin/UserManagement';
+import { SystemSettings } from './pages/Admin/SystemSettings';
+import { AdminWeatherAlerts } from './pages/Admin/WeatherAlerts';
+import { AdminGPSTracking } from './pages/Admin/GPSTracking';
+import { AdminFishHub } from './pages/Admin/FishHub';
 import { FisherFolks } from './pages/Admin/FisherFolks';
 import { Layout } from './components/Layout';
 import { useAuth } from './contexts/AuthContext';
@@ -24,13 +22,16 @@ import { AdminDashboard } from './pages/Admin/Dashboard';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { SuperAdminLayout } from './layouts/SuperAdminLayout';
 import { Landing } from './pages/Landing';
-import { Analytics } from './pages/admin/Analytics';
-import { CommunityPrograms } from './pages/admin/CommunityPrograms';
-import { VerificationRequests } from './pages/admin/VerificationRequests';
+import { Analytics } from './pages/Admin/Analytics';
+import { CommunityPrograms } from './pages/Admin/CommunityPrograms';
+import { VerificationRequests } from './pages/Admin/VerificationRequests';
 import { useTheme } from './contexts/ThemeContext';
 function ProtectedRoute({
   children,
   allowedRoles
+}: {
+  children: React.ReactNode;
+  allowedRoles?: string[];
 }) {
   const {
     user
