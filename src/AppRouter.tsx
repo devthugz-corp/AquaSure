@@ -16,6 +16,7 @@ import { AdminGPSTracking } from './pages/admin/GPSTracking';
 import { AdminCommunity } from './pages/admin/Community';
 import { AdminVerification } from './pages/admin/Verification';
 import { AdminFishHub } from './pages/admin/FishHub';
+import { FisherFolks } from './pages/Admin/FisherFolks';
 import { Layout } from './components/Layout';
 import { useAuth } from './contexts/AuthContext';
 import { SuperAdminDashboard } from './pages/SuperAdmin/Dashboard';
@@ -96,6 +97,30 @@ export function AppRouter() {
         <Route path="/admin/system-settings" element={<ProtectedRoute allowedRoles={['admin']}>
               <DashboardLayout role="admin">
                 <SystemSettings />
+              </DashboardLayout>
+            </ProtectedRoute>} />
+        {/* Admin Fisher Folks Route */}
+        <Route path="/admin/fishers" element={<ProtectedRoute allowedRoles={['admin']}>
+              <DashboardLayout role="admin">
+                <FisherFolks />
+              </DashboardLayout>
+            </ProtectedRoute>} />
+        {/* Admin Fish Hub Route */}
+        <Route path="/admin/fish-hub" element={<ProtectedRoute allowedRoles={['admin']}>
+              <DashboardLayout role="admin">
+                <AdminFishHub />
+              </DashboardLayout>
+            </ProtectedRoute>} />
+        {/* Admin GPS Tracking Route */}
+        <Route path="/admin/gps-tracking" element={<ProtectedRoute allowedRoles={['admin']}>
+              <DashboardLayout role="admin">
+                <AdminGPSTracking />
+              </DashboardLayout>
+            </ProtectedRoute>} />
+        {/* Admin Weather Alerts Route */}
+        <Route path="/admin/weather" element={<ProtectedRoute allowedRoles={['admin']}>
+              <DashboardLayout role="admin">
+                <AdminWeatherAlerts />
               </DashboardLayout>
             </ProtectedRoute>} />
         {/* Regular User Routes - Fixed to prevent Landing page reappearance */}
